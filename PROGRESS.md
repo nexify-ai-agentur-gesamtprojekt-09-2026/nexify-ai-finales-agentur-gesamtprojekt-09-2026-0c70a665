@@ -1,3 +1,24 @@
+## Stand 01.12.2026, ca. 07:00 UTC · Regelbetrieb: neue Auslieferung auf `www.nexifyai.de`, zwei Gleichmacher-Befunde weggefallen, CI auf `main` weiter rot, Live-Check gegen die Domain bricht weiter ab
+
+Führt den Abschnitt vom 26.11.2026, ca. 07:00 UTC, direkt darunter fort. Kennzeichnung wie dort. Neu in `DECISIONS.md`: nichts.
+
+### Selbst geprüft (IST, Regelbetrieb-Läufe 26.11.2026 bis 01.12.2026, ca. 07:00 UTC, jeweils alle 4 Stunden; Rohdaten nur in der Sitzung)
+
+- **`main` und Pull Requests.** `main` unverändert `9c9c806` (14.11.2026). 54 offen, davon 3 Entwürfe, Auto-Merge an 17. Seit 22.11.2026 keine Merges und keine neuen PRs.
+- **CI auf `main`.** Der zeitgesteuerte Lauf 46468598856 vom 30.11.2026, 17:01 UTC, endet wieder rot: `repository` scheitert im Schritt „Audit, behavior, integrity and architecture“, `next-web` im Schritt `pnpm --filter @nexify/web test:auth`; `postgres-isolation`, `openapi-schema` und `react-site` bestehen. Die Logs dieses Laufs wurden nicht gelesen, die Ursache ist nicht untersucht. Am 28. und 29.11.2026 lief kein zeitgesteuerter Lauf (Zeitplan nur Montag bis Freitag) (OA-022).
+- **Vercel-Adresse von `main`:** In jedem Lauf `node tools/live-check.mjs` 329 Prüfungen, 0 Befunde, und `node tools/gleichmacher.mjs` 44 Seiten, 0 Abweichungen. Unverändert.
+- **Neue Auslieferung auf `www.nexifyai.de`** (`nexifyai.de` leitet mit 301 dorthin; die Anwendung dort stammt nicht aus `main`). Zwischen 30.11.2026, 22:59 UTC, und 01.12.2026, 02:50 UTC, wurde neu ausgeliefert: Hauptskript `index-D9hoxt88.js` statt `index-ChUwWm2E.js`, HTML 53436 statt 53334 Bytes. Herkunft der Auslieferung nicht geprüft; aus `main` dieses Repositorys stammt sie nicht (`main` unverändert). Sitemap 27 Einträge. `/agb`, `/widerruf`, `/avv`, `/teileklar` und `/api/shop/status` weiterhin 404 (OA-182, OA-185, OA-188).
+- **OFFEN, unverändert: Live-Check gegen die Domain bricht ab.** `node tools/live-check.mjs https://nexifyai.de` endet in jedem Lauf in `tools/live-check.mjs:55` mit einem Playwright-Timeout (dritte `.hc-gallery-card`), ohne Prüfzahlen. Das Werkzeug wurde nicht geändert (OA-189).
+- **Gleichmacher gegen `nexifyai.de`:** bis 30.11.2026, 22:53 UTC, 28 Seiten, 296 Abweichungen, 97 Befunde, 20 Fehler; ab 01.12.2026, 02:53 UTC, 28 Seiten, 294 Abweichungen, 95 Befunde, 20 Fehler. Weggefallen sind genau zwei Befunde: Baustein „Eingabefeld“, Eigenschaft `background-color`, Seite `/ki-beratung`, Breiten 390 und 1440. Neu dazugekommen ist keiner. Die 20 Fehler sind unverändert alle „Norm nicht messbar auf /teileklar“. Die Änderung fällt in dasselbe Zeitfenster wie die neue Auslieferung; ein Zusammenhang ist nicht belegt.
+- **`teileklar.shop`.** `/` 200; `/warenkorb`, `/kasse` und `/api/shop/status` 503 – unverändert (OA-188).
+- **Subdomains** in diesen Läufen nicht nachgeführt (OA-186).
+- **OFFEN, nicht bestätigt: D-023.** Weiterhin nur Entwurf in PR 222, vom Inhaber hier nicht bestätigt, nicht auf `main`.
+- **Ursachen** der neuen Auslieferung, des Wegfalls der zwei Befunde und der roten CI-Jobs: nicht belegt.
+
+### Prüfstand und Umfang dieser Nachführung
+
+Nur Dokumente, Zweig `claude/stand-1115` (PR 206): dieser Abschnitt, Überschrift, Zählung und Verweise in „Offene Arbeiten“, in `docs/09-final/offene-arbeiten-2026-11-14.md` Abschnitt 17 ohne neue Einträge und Stand-Zeilen an OA-022, OA-182 und OA-189. Keine Prüfsumme und kein Beleg angefasst.
+
 ## Stand 26.11.2026, ca. 07:00 UTC · Regelbetrieb: Ausfall vom 22. bis 26.11., anderer Build auf `www.nexifyai.de`, `teileklar.shop` antwortet 503, Live-Check gegen die Domain bricht ab
 
 Führt den Abschnitt vom 22.11.2026, ca. 07:00 UTC, direkt darunter fort. Kennzeichnung wie dort. Neu in `DECISIONS.md`: nichts.
@@ -377,26 +398,26 @@ Diese Nachführung (Zweig `claude/stand-halten`) ändert nur Dokumente und einen
 
 OFFEN, nicht belegt (aus den Sitzungsnotizen vom 14.11.2026 übernommen, hier nicht nachgeprüft): Zuordnung der Domains zum Projekt `prj_lKQEWQ…` über die Vercel-Schnittstelle (Abruf von hier 403; die Zuordnung steht in `docs/deployment/environment-variables.md` Abschnitt 6); 503 `database_metadata_unavailable` im früheren Projekt `prj_Po7jl…`; signierter Composio-Webhook 200; GitHub Actions startet kontoweit keine Jobs (zuletzt belegt am 13.11.2026 im Befund, Abschnitt 10); Zahl und Zustand der offenen Pull Requests. Live-Wirkung der Shop-Zulassungsliste: unverändert offen, siehe nächster Abschnitt.
 
-## Offene Arbeiten · Stand 26.11.2026, ca. 07:00 UTC
+## Offene Arbeiten · Stand 01.12.2026, ca. 07:00 UTC
 
 Kein zweites Register: Führend bleiben P01–P26 und die Hauptfälle MASTER-01 bis MASTER-18 in `config/acceptance-coverage.json` (`whole_system_accepted: false`). Das Register ist ausdrücklich keine Ausführungsliste und hat für die folgenden Arbeiten kein Feld. Dieser Abschnitt wird bei jeder Nachführung ersetzt, nicht fortgeschrieben.
 
-Die einzelnen offenen Arbeiten stehen in der Arbeitsliste `docs/09-final/offene-arbeiten-2026-11-14.md` (OA-001 bis OA-162 zum Stand `29f0691`, Abschnitt 8 mit OA-163 bis OA-170 zum Stand `500c52d`, Abschnitt 9 mit OA-171 bis OA-178 zum Stand `48f5072`, Abschnitt 10 mit OA-179 bis OA-181 vom 15.11.2026, Abschnitt 11 mit der Nachführung vom 16.11.2026, Abschnitt 12 mit OA-182 bis OA-184 vom 17.11.2026, Abschnitt 13 mit OA-185 bis OA-187 vom 19.11.2026, Abschnitt 14 mit OA-188 vom 21.11.2026, Abschnitt 15 mit der Nachführung vom 22.11.2026 ohne neue Einträge, Abschnitt 16 mit OA-189 vom 26.11.2026). Sie dient der Vergabe und ersetzt kein führendes Register; die Angaben der Einträge OA-001 bis OA-162 sind hier nicht einzeln nachgeprüft. Weicht sie von diesem Abschnitt ab, gilt dieser Abschnitt.
+Die einzelnen offenen Arbeiten stehen in der Arbeitsliste `docs/09-final/offene-arbeiten-2026-11-14.md` (OA-001 bis OA-162 zum Stand `29f0691`, Abschnitt 8 mit OA-163 bis OA-170 zum Stand `500c52d`, Abschnitt 9 mit OA-171 bis OA-178 zum Stand `48f5072`, Abschnitt 10 mit OA-179 bis OA-181 vom 15.11.2026, Abschnitt 11 mit der Nachführung vom 16.11.2026, Abschnitt 12 mit OA-182 bis OA-184 vom 17.11.2026, Abschnitt 13 mit OA-185 bis OA-187 vom 19.11.2026, Abschnitt 14 mit OA-188 vom 21.11.2026, Abschnitt 15 mit der Nachführung vom 22.11.2026 ohne neue Einträge, Abschnitt 16 mit OA-189 vom 26.11.2026, Abschnitt 17 mit der Nachführung vom 01.12.2026 ohne neue Einträge). Sie dient der Vergabe und ersetzt kein führendes Register; die Angaben der Einträge OA-001 bis OA-162 sind hier nicht einzeln nachgeprüft. Weicht sie von diesem Abschnitt ab, gilt dieser Abschnitt.
 
-Zählung der Arbeitsliste nach dieser Nachführung (189 Einträge; Herleitung in Abschnitt 16.2):
+Zählung der Arbeitsliste nach dieser Nachführung (189 Einträge; Herleitung in Abschnitt 16.2, am 01.12.2026 unverändert, Abschnitt 17.2):
 
-| Zustand | 15.11., 11:00 UTC | 16.11., 03:00 UTC | 17.11., 19:00 UTC | 19.11., 19:15 UTC | 21.11., 19:00 UTC | 22.11., 07:00 UTC | 26.11., 07:00 UTC |
-|---|---|---|---|---|---|---|---|
-| OFFEN | 50 | 50 | 51 | 52 | 52 | 52 | 53 |
-| TEILWEISE | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
-| BLOCKIERT | 38 | 38 | 38 | 38 | 38 | 38 | 38 |
-| ENTSCHEIDUNG NÖTIG | 62 | 61 | 63 | 65 | 66 | 66 | 66 |
-| HISTORIE-überholt | 8 | 9 | 9 | 9 | 9 | 9 | 9 |
-| ERLEDIGT | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
+| Zustand | 15.11., 11:00 UTC | 16.11., 03:00 UTC | 17.11., 19:00 UTC | 19.11., 19:15 UTC | 21.11., 19:00 UTC | 22.11., 07:00 UTC | 26.11., 07:00 UTC | 01.12., 07:00 UTC |
+|---|---|---|---|---|---|---|---|---|
+| OFFEN | 50 | 50 | 51 | 52 | 52 | 52 | 53 | 53 |
+| TEILWEISE | 13 | 13 | 13 | 13 | 13 | 13 | 13 | 13 |
+| BLOCKIERT | 38 | 38 | 38 | 38 | 38 | 38 | 38 | 38 |
+| ENTSCHEIDUNG NÖTIG | 62 | 61 | 63 | 65 | 66 | 66 | 66 | 66 |
+| HISTORIE-überholt | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| ERLEDIGT | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
 
-Seit 16.11., 03:00 UTC neu: OA-182 (öffentliche Domain außerhalb von `main` und Vercel ausgeliefert, Owner Inhaber), OA-183 (PR 218 prüfen lassen, Resize-Beleg neu erheben), OA-184 (Next-Sicherheitshinweis, PR 217); am 19.11. OA-185 (Rechtsseiten und Kaufweg), OA-186 (gestörte Subdomains), OA-187 (Agenten-Endpunkt ohne Anmeldung); am 21.11. OA-188 (Shop-Umleitung auf `teileklar.shop`). Am 22.11. keine neuen Einträge, Stand-Zeilen an OA-186 und OA-188. Am 26.11. OA-189 (Live-Check bricht gegen die Domain ab), Stand-Zeilen an OA-022, OA-151, OA-182, OA-185, OA-186 und OA-188.
+Seit 16.11., 03:00 UTC neu: OA-182 (öffentliche Domain außerhalb von `main` und Vercel ausgeliefert, Owner Inhaber), OA-183 (PR 218 prüfen lassen, Resize-Beleg neu erheben), OA-184 (Next-Sicherheitshinweis, PR 217); am 19.11. OA-185 (Rechtsseiten und Kaufweg), OA-186 (gestörte Subdomains), OA-187 (Agenten-Endpunkt ohne Anmeldung); am 21.11. OA-188 (Shop-Umleitung auf `teileklar.shop`). Am 22.11. keine neuen Einträge, Stand-Zeilen an OA-186 und OA-188. Am 26.11. OA-189 (Live-Check bricht gegen die Domain ab), Stand-Zeilen an OA-022, OA-151, OA-182, OA-185, OA-186 und OA-188. Am 01.12. keine neuen Einträge, Stand-Zeilen an OA-022, OA-182 und OA-189.
 
-Offene Pull Requests (IST, `gh api …/pulls?state=open`, 17.11.2026, 19:10 UTC, ergänzt um PR 218): 50 offen, davon 9 Entwürfe; Auto-Merge eingeschaltet an 17 (16.11., 02:56 UTC: an 18). Seit 16.11., 02:56 UTC neu: 215 bis 218; gemergt oder geschlossen seither keiner. Stand der Tabelle 17.11., Zahlen 26.11.: 54/3/17 (54 offen, 3 Entwürfe, Auto-Merge an 17; `PROGRESS.md`, Abschnitt „Stand 26.11.2026, ca. 07:00 UTC“); die Tabelle ist nicht auf den 26.11. nachgeführt.
+Offene Pull Requests (IST, `gh api …/pulls?state=open`, 17.11.2026, 19:10 UTC, ergänzt um PR 218): 50 offen, davon 9 Entwürfe; Auto-Merge eingeschaltet an 17 (16.11., 02:56 UTC: an 18). Seit 16.11., 02:56 UTC neu: 215 bis 218; gemergt oder geschlossen seither keiner. Stand der Tabelle 17.11., Zahlen 26.11.: 54/3/17 (54 offen, 3 Entwürfe, Auto-Merge an 17; `PROGRESS.md`, Abschnitt „Stand 26.11.2026, ca. 07:00 UTC“); die Tabelle ist nicht auf den 26.11. nachgeführt. Zahlen 01.12.: unverändert 54/3/17, seit 22.11. keine Merges und keine neuen PRs (`PROGRESS.md`, Abschnitt „Stand 01.12.2026, ca. 07:00 UTC“); die Tabelle ist auch nicht auf den 01.12. nachgeführt.
 
 | PR | Titel (gekürzt) | Entwurf | Auto-Merge |
 |---|---|---|---|
@@ -463,7 +484,7 @@ Kann die Fabrik (innerhalb D-017, ohne neue Freigabe; je Paket ein Schreiber und
 - G · Lead-Plan und Wettbewerb (OA-095, OA-100): offen.
 - H, I, J · Folgepakete J-1 bis J-7: J-5 gebaut (PR 181); J-1 und weitere als Entwürfe der zweiten Sitzung (187, 195).
 - K · Shop-Zugriffsschicht, PR 150 (OA-076): offen.
-- M · Nur lesende Messungen (OA-021, OA-132, OA-181): offen. Regelbetrieb mit Sichtprüfung der eigenen Seiten: zuletzt 26.11.2026, 06:54 bis 07:05 UTC (`PROGRESS.md`, oberster Abschnitt); davor 20 Läufe vom 22.11.2026, 22:47 UTC, bis 26.11.2026, 02:47 UTC, ausgefallen (OA-151). Abbruch von `tools/live-check.mjs` gegen die Domain beheben (OA-189). Befund `/teileklar` „wird geladen“: Korrektur als Entwurf PR 218 (OA-183).
+- M · Nur lesende Messungen (OA-021, OA-132, OA-181): offen. Regelbetrieb mit Sichtprüfung der eigenen Seiten: zuletzt 01.12.2026, ca. 07:00 UTC, Läufe alle 4 Stunden seit 26.11.2026, 06:54 bis 07:05 UTC (`PROGRESS.md`, oberster Abschnitt); vor dem 26.11.2026 20 Läufe vom 22.11.2026, 22:47 UTC, bis 26.11.2026, 02:47 UTC, ausgefallen (OA-151). Abbruch von `tools/live-check.mjs` gegen die Domain beheben (OA-189). Befund `/teileklar` „wird geladen“: Korrektur als Entwurf PR 218 (OA-183).
 
 Braucht den Inhaber (vollständige Liste: Arbeitsliste Abschnitte 6, 8 und 9; hier das Dringende):
 - Kritisch · `nexifyai.de` und `www.nexifyai.de` zeigen auf eine fremde Auslieferung (A `185.158.133.1`, Lovable-Kennungen), nicht auf `main` über Vercel; das Vercel-Projekt `…-ut7r` trägt die Domain nicht mehr. Bestätigen, ob gewollt, und über Rückweg oder neue Führungsentscheidung befinden (OA-182; `AGENTS.md` 13.11.2026, D-012, D-021).

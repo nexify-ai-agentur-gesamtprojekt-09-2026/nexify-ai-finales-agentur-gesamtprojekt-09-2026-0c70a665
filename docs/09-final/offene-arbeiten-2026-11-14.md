@@ -284,6 +284,7 @@ Rechtsrahmen in Kürze (keine Rechtsberatung): § 7 Abs. 2 Nr. 2 UWG verlangt f�
 - **Stand 15.11.2026, ca. 11:00 UTC:** Unverändert (IST, `gh api …/actions/runs` und Anmerkungen, ca. 10:55 UTC): Die Läufe „CI“ und „PR-Triage“ auf `af8d52a` (Zweig von PR 205) vom 15.11.2026, 10:50 bis 10:52 UTC, enden mit „failure“; Anmerkung am ersten CI-Job: „The job was not started because an Actions budget is preventing further use.“ Bleibt BLOCKIERT.
 - **Stand 16.11.2026, ca. 03:00 UTC:** Lage geändert (IST, `gh api …/actions/runs` und `…/runs/<id>/jobs`, 02:56 UTC): Actions startet wieder Jobs. Die Läufe auf `9def230` vom 16.11.2026, 02:26 UTC, führen Schritte aus; „CI“ dort mit 5 Jobs: `openapi-schema`, `postgres-isolation`, `react-site` bestanden, `next-web` und `repository` mit „Process completed with exit code 1“ (Befund am Code, hier nicht untersucht). Wann die Budgetsperre endete, ist hier nicht belegt (zuletzt am 15.11.2026, 10:52 UTC, gemessen). Budgetfrage erledigt, soweit messbar; offen bleibt, ob die Freigabe dauerhaft ist (Inhaber). Folge für OA-027.
 - **Stand 26.11.2026, ca. 07:00 UTC:** CI auf `main` (`9c9c806`): die zeitgesteuerten Läufe vom 23., 24. und 25.11.2026 enden jeweils rot; im Lauf vom 25.11.2026, 15:43 UTC, schlagen `next-web` und `repository` fehl, `openapi-schema`, `react-site` und `postgres-isolation` bestehen. Die Jobs starten also mit Schritten; die Ursache der roten Jobs ist nicht untersucht. Zustand unverändert.
+- **Stand 01.12.2026, ca. 07:00 UTC:** CI auf `main` (`9c9c806`): Der zeitgesteuerte Lauf 46468598856 vom 30.11.2026, 17:01 UTC, endet wieder rot; `repository` scheitert im Schritt „Audit, behavior, integrity and architecture“, `next-web` im Schritt `pnpm --filter @nexify/web test:auth`; `postgres-isolation`, `openapi-schema` und `react-site` bestehen. Die Logs dieses Laufs wurden nicht gelesen, die Ursache ist nicht untersucht. Am 28. und 29.11.2026 lief kein zeitgesteuerter Lauf (Zeitplan nur Montag bis Freitag). Zustand unverändert.
 
 #### OA-023 · Infrastruktur & Server · ENTSCHEIDUNG NÖTIG
 
@@ -2035,6 +2036,7 @@ Herleitung: OFFEN 50 + 1 neu (183) = 51. ENTSCHEIDUNG NÖTIG 61 + 2 neue (182, 1
 - **Quellen:** `PROGRESS.md`, Abschnitt „Stand 17.11.2026, ca. 19:00 UTC“; DNS über HTTPS, `curl`, Vercel-API (nur lesend), 17.11.2026
 - **Stand 19.11.2026, ca. 19:15 UTC:** `nexifyai.de`, `nexifyai.cloud` und `www.nexifyai.cloud` leiten mit 301 auf `www.nexifyai.de`; dort eine Vite-/TanStack-Anwendung mit Lovable-Kennungen und dem Titel der Startseite aus `main`, deren Kennungen in keinem Zweig dieses Repositorys vorkommen; nicht an den Vercel-Projekten `…-ut7r`/`…-s4k5`. Live-Check 315/15, Gleichmacher 731 Abweichungen. Herkunft weiter nicht belegt (`PROGRESS.md`, Abschnitt „Stand 19.11.2026, ca. 19:15 UTC“).
 - **Stand 26.11.2026, ca. 07:00 UTC:** Messung 06:54 bis 07:05 UTC. `www.nexifyai.de` antwortet weiter über Cloudflare (`server: cloudflare`) mit einer Anwendung, die nicht aus `main` stammt. Hauptskript jetzt `index-ChUwWm2E.js` (22.11.2026: `index-DsVj8dEd.js`), also ein anderer Build bei unverändertem `main` `9c9c806`; Herkunft nicht belegt. Sitemap 27 Einträge (22.11.2026: 36). `node tools/live-check.mjs https://nexifyai.de` bricht ab, ohne Prüfzahlen (OA-189); `node tools/gleichmacher.mjs` 28 Seiten, 296 Abweichungen, 97 Befunde, 20 Fehler (22.11.2026: 30/452/104/20). Zustand bleibt ENTSCHEIDUNG NÖTIG.
+- **Stand 01.12.2026, ca. 07:00 UTC:** Regelbetrieb-Läufe alle 4 Stunden seit 26.11.2026. Auf `www.nexifyai.de` (dorthin leitet `nexifyai.de` mit 301) wurde zwischen 30.11.2026, 22:59 UTC, und 01.12.2026, 02:50 UTC, neu ausgeliefert: Hauptskript `index-D9hoxt88.js` statt `index-ChUwWm2E.js`, HTML 53436 statt 53334 Bytes. Herkunft der Auslieferung nicht geprüft; aus `main` dieses Repositorys stammt sie nicht (`main` unverändert `9c9c806`). Sitemap 27 Einträge. `node tools/gleichmacher.mjs` gegen `nexifyai.de`: bis 30.11.2026, 22:53 UTC, 28/296/97/20, ab 01.12.2026, 02:53 UTC, 28/294/95/20; weggefallen sind genau zwei Befunde (Baustein „Eingabefeld“, `background-color`, `/ki-beratung`, Breiten 390 und 1440), neu keiner; Zusammenhang mit der neuen Auslieferung nicht belegt. Live-Check bricht weiter ab (OA-189). Zustand bleibt ENTSCHEIDUNG NÖTIG.
 
 #### OA-183 · Shop TEILEKLAR · OFFEN
 
@@ -2201,4 +2203,26 @@ Herleitung: OFFEN 52 + 1 neu (189) = 53.
 - **Fertig, wenn:** Ein Lauf gegen eine Seite ohne drei Galerie-Karten liefert Prüfzahlen mit einem Befund zur Galerie statt eines Abbruchs; Lauf gegen die Vercel-Adresse von `main` unverändert 329/0.
 - **Aufwand:** S · **Ausführung:** Fabrik, eigener Zweig · **Owner:** Fabrik · **Nächste Aktion:** Änderung im eigenen Zweig mit beiden Läufen als Beleg
 - **Quellen:** `node tools/live-check.mjs https://nexifyai.de`, 26.11.2026, 06:54 und 06:58 UTC, zweimal reproduziert (`TimeoutError`, „waiting for locator('.hc-gallery-card').nth(2)“, Exit 1); 22.11.2026 lieferte derselbe Aufruf 231 Prüfungen, 17 Befunde
+- **Stand 01.12.2026, ca. 07:00 UTC:** Unverändert: In jedem Regelbetrieb-Lauf seit 26.11.2026 (alle 4 Stunden) bricht `node tools/live-check.mjs https://nexifyai.de` in `tools/live-check.mjs:55` mit dem Playwright-Timeout an der dritten `.hc-gallery-card` ab und liefert keine Prüfzahlen; auch nach der neuen Auslieferung auf `www.nexifyai.de` in der Nacht zum 01.12.2026 (OA-182). Gegen die Vercel-Adresse von `main` in jedem Lauf 329 Prüfungen, 0 Befunde. Das Werkzeug wurde nicht geändert. Zustand bleibt OFFEN.
+
+## 17. Nachführung 01.12.2026, ca. 07:00 UTC (Stand `origin/main` `9c9c806`, PR 199)
+
+Regelbetrieb-Läufe vom 26.11.2026 bis 01.12.2026, ca. 07:00 UTC, jeweils alle 4 Stunden. Seit `9c9c806` kein Merge, seit 22.11.2026 kein neuer PR. Quelle der eigenen Angaben: `PROGRESS.md`, Abschnitt „Stand 01.12.2026, ca. 07:00 UTC“.
+
+### 17.1 Geänderte Zustände
+
+Kein Zustand geändert. Stand-Zeilen an OA-022 (CI auf `main` am 30.11.2026 wieder rot, fehlschlagende Schritte benannt), OA-182 (neue Auslieferung auf `www.nexifyai.de`, zwei Gleichmacher-Befunde weggefallen) und OA-189 (Live-Check bricht gegen die Domain weiter ab).
+
+### 17.2 Zählung nach der Nachführung (189 Einträge)
+
+| Zustand | Stand 26.11.2026, ca. 07:00 UTC | Stand 01.12.2026, ca. 07:00 UTC |
+|---|---|---|
+| OFFEN | 53 | 53 |
+| TEILWEISE | 13 | 13 |
+| BLOCKIERT | 38 | 38 |
+| ENTSCHEIDUNG NÖTIG | 66 | 66 |
+| HISTORIE-überholt | 9 | 9 |
+| ERLEDIGT | 10 | 10 |
+
+Herleitung: keine Zustandsänderung, keine neuen Einträge.
 
