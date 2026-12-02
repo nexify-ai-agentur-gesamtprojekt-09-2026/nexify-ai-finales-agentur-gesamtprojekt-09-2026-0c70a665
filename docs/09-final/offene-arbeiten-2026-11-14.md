@@ -285,6 +285,7 @@ Rechtsrahmen in Kürze (keine Rechtsberatung): § 7 Abs. 2 Nr. 2 UWG verlangt f�
 - **Stand 16.11.2026, ca. 03:00 UTC:** Lage geändert (IST, `gh api …/actions/runs` und `…/runs/<id>/jobs`, 02:56 UTC): Actions startet wieder Jobs. Die Läufe auf `9def230` vom 16.11.2026, 02:26 UTC, führen Schritte aus; „CI“ dort mit 5 Jobs: `openapi-schema`, `postgres-isolation`, `react-site` bestanden, `next-web` und `repository` mit „Process completed with exit code 1“ (Befund am Code, hier nicht untersucht). Wann die Budgetsperre endete, ist hier nicht belegt (zuletzt am 15.11.2026, 10:52 UTC, gemessen). Budgetfrage erledigt, soweit messbar; offen bleibt, ob die Freigabe dauerhaft ist (Inhaber). Folge für OA-027.
 - **Stand 26.11.2026, ca. 07:00 UTC:** CI auf `main` (`9c9c806`): die zeitgesteuerten Läufe vom 23., 24. und 25.11.2026 enden jeweils rot; im Lauf vom 25.11.2026, 15:43 UTC, schlagen `next-web` und `repository` fehl, `openapi-schema`, `react-site` und `postgres-isolation` bestehen. Die Jobs starten also mit Schritten; die Ursache der roten Jobs ist nicht untersucht. Zustand unverändert.
 - **Stand 01.12.2026, ca. 07:00 UTC:** CI auf `main` (`9c9c806`): Der zeitgesteuerte Lauf 46468598856 vom 30.11.2026, 17:01 UTC, endet wieder rot; `repository` scheitert im Schritt „Audit, behavior, integrity and architecture“, `next-web` im Schritt `pnpm --filter @nexify/web test:auth`; `postgres-isolation`, `openapi-schema` und `react-site` bestehen. Die Logs dieses Laufs wurden nicht gelesen, die Ursache ist nicht untersucht. Am 28. und 29.11.2026 lief kein zeitgesteuerter Lauf (Zeitplan nur Montag bis Freitag). Zustand unverändert.
+- **Stand 02.12.2026, ca. 07:00 UTC:** CI auf `main` (`9c9c806`): Der zeitgesteuerte Lauf für den 01.12.2026 startete erst um 23:58 UTC (Lauf 46774677535), deutlich später als an den Vortagen (30.11.2026: 17:01 UTC), und endete rot; `repository` im Schritt „Audit, behavior, integrity and architecture“, `next-web` im Schritt `pnpm --filter @nexify/web test:auth`, die drei übrigen Jobs bestehen. Die Logs dieses Laufs wurden nicht gelesen. Belegt durch Log-Vergleich: Der Lauf an PR 206 auf `08fb99e` und der `main`-Lauf 46468598856 vom 30.11.2026 enden in `repository` beide mit 912 Tests, 56 Fehlschlägen und 45 Fehlern, mit denselben Fehlergründen in gleicher Anzahl (u. a. `unverified_pillow_version` 107-mal, `stale_source_sha256` 18-mal); die Dokumentänderung in `08fb99e` hat keine zusätzlichen Fehlschläge ausgelöst. An PR 206 ist zusätzlich die Prüfung `review` rot (Schritt „One bounded OpenRouter review“), Ursache nicht gelesen. Ursache der Verspätung nicht untersucht. Zustand unverändert.
 
 #### OA-023 · Infrastruktur & Server · ENTSCHEIDUNG NÖTIG
 
@@ -2037,6 +2038,7 @@ Herleitung: OFFEN 50 + 1 neu (183) = 51. ENTSCHEIDUNG NÖTIG 61 + 2 neue (182, 1
 - **Stand 19.11.2026, ca. 19:15 UTC:** `nexifyai.de`, `nexifyai.cloud` und `www.nexifyai.cloud` leiten mit 301 auf `www.nexifyai.de`; dort eine Vite-/TanStack-Anwendung mit Lovable-Kennungen und dem Titel der Startseite aus `main`, deren Kennungen in keinem Zweig dieses Repositorys vorkommen; nicht an den Vercel-Projekten `…-ut7r`/`…-s4k5`. Live-Check 315/15, Gleichmacher 731 Abweichungen. Herkunft weiter nicht belegt (`PROGRESS.md`, Abschnitt „Stand 19.11.2026, ca. 19:15 UTC“).
 - **Stand 26.11.2026, ca. 07:00 UTC:** Messung 06:54 bis 07:05 UTC. `www.nexifyai.de` antwortet weiter über Cloudflare (`server: cloudflare`) mit einer Anwendung, die nicht aus `main` stammt. Hauptskript jetzt `index-ChUwWm2E.js` (22.11.2026: `index-DsVj8dEd.js`), also ein anderer Build bei unverändertem `main` `9c9c806`; Herkunft nicht belegt. Sitemap 27 Einträge (22.11.2026: 36). `node tools/live-check.mjs https://nexifyai.de` bricht ab, ohne Prüfzahlen (OA-189); `node tools/gleichmacher.mjs` 28 Seiten, 296 Abweichungen, 97 Befunde, 20 Fehler (22.11.2026: 30/452/104/20). Zustand bleibt ENTSCHEIDUNG NÖTIG.
 - **Stand 01.12.2026, ca. 07:00 UTC:** Regelbetrieb-Läufe alle 4 Stunden seit 26.11.2026. Auf `www.nexifyai.de` (dorthin leitet `nexifyai.de` mit 301) wurde zwischen 30.11.2026, 22:59 UTC, und 01.12.2026, 02:50 UTC, neu ausgeliefert: Hauptskript `index-D9hoxt88.js` statt `index-ChUwWm2E.js`, HTML 53436 statt 53334 Bytes. Herkunft der Auslieferung nicht geprüft; aus `main` dieses Repositorys stammt sie nicht (`main` unverändert `9c9c806`). Sitemap 27 Einträge. `node tools/gleichmacher.mjs` gegen `nexifyai.de`: bis 30.11.2026, 22:53 UTC, 28/296/97/20, ab 01.12.2026, 02:53 UTC, 28/294/95/20; weggefallen sind genau zwei Befunde (Baustein „Eingabefeld“, `background-color`, `/ki-beratung`, Breiten 390 und 1440), neu keiner; Zusammenhang mit der neuen Auslieferung nicht belegt. Live-Check bricht weiter ab (OA-189). Zustand bleibt ENTSCHEIDUNG NÖTIG.
+- **Stand 02.12.2026, ca. 07:00 UTC:** Regelbetrieb-Läufe alle 4 Stunden seit 01.12.2026, ca. 07:00 UTC. Zweite neue Auslieferung auf `www.nexifyai.de` zwischen 01.12.2026, 10:58 UTC, und 14:49 UTC: Hauptskript `index-BIlFGjl8.js` statt `index-D9hoxt88.js`, HTML unverändert 53436 Bytes; die Prüfzahlen haben sich dadurch nicht geändert. Herkunft nicht geprüft; aus `main` dieses Repositorys stammt sie nicht (`main` unverändert `9c9c806`). `node tools/gleichmacher.mjs` gegen `nexifyai.de` in jedem Lauf 28/294/95/20, Befundliste von Lauf zu Lauf identisch. `/agb`, `/widerruf`, `/avv`, `/teileklar` und `/api/shop/status` weiter 404; Sitemap 27 Einträge. Live-Check bricht weiter ab (OA-189). Zustand bleibt ENTSCHEIDUNG NÖTIG.
 
 #### OA-183 · Shop TEILEKLAR · OFFEN
 
@@ -2104,6 +2106,7 @@ Herleitung: OFFEN 51 + 1 neu (186) = 52. ENTSCHEIDUNG NÖTIG 63 + 2 neue (185, 1
 - **Quellen:** `curl`, 19.11.2026, 19:07 UTC; Meldung der Hauptsitzung (Beginn, nicht selbst gemessen)
 - **Stand 22.11.2026, ca. 07:00 UTC:** Messung zwischen 02:47 und 06:47 UTC: `brain.nexifyai.cloud` antwortet mit 307 auf `/docs`, dort 200 ohne Anmeldung abrufbar; ob die Schnittstellen dahinter offen sind, ist nicht geprüft (vorher 502). `workplace.nexifyai.cloud` 404 (vorher 502). `agenten.nexifyai.cloud` unverändert 530. Kein Eingriff dieser Sitzung; wer geändert hat, nicht belegt. Zustand bleibt OFFEN.
 - **Stand 26.11.2026, ca. 07:00 UTC:** Messung 07:04 UTC: `brain.nexifyai.cloud` 302 auf `/docs` (am 22.11.2026 als 307 erfasst), `/docs` 200 ohne Anmeldung; `workplace.nexifyai.cloud` 404; `agenten.nexifyai.cloud` 530 – in der Sache unverändert. `mcp.nexifyai.cloud` wurde in diesem Lauf nicht gemessen. Zwischen 22.11.2026, 22:47 UTC, und 26.11.2026, 02:47 UTC, liegt keine Messung vor (OA-151). Zustand bleibt OFFEN.
+- **Stand 02.12.2026, ca. 07:00 UTC:** Regelbetrieb-Läufe alle 4 Stunden. `brain.nexifyai.cloud` antwortete bis 01.12.2026, 22:59 UTC, mit 302 auf `/docs`; seit der Messung vom 02.12.2026, 02:58 UTC, liefert die Startseite 404 und `/docs` 403, um 06:51 UTC unverändert. Ursache nicht untersucht; nur von außen gemessen, kein Server-Eingriff. `workplace.nexifyai.cloud` weiter 404, `agenten.nexifyai.cloud` weiter 530. Zustand bleibt OFFEN.
 
 #### OA-187 · Sicherheit · ENTSCHEIDUNG NÖTIG
 
@@ -2204,6 +2207,7 @@ Herleitung: OFFEN 52 + 1 neu (189) = 53.
 - **Aufwand:** S · **Ausführung:** Fabrik, eigener Zweig · **Owner:** Fabrik · **Nächste Aktion:** Änderung im eigenen Zweig mit beiden Läufen als Beleg
 - **Quellen:** `node tools/live-check.mjs https://nexifyai.de`, 26.11.2026, 06:54 und 06:58 UTC, zweimal reproduziert (`TimeoutError`, „waiting for locator('.hc-gallery-card').nth(2)“, Exit 1); 22.11.2026 lieferte derselbe Aufruf 231 Prüfungen, 17 Befunde
 - **Stand 01.12.2026, ca. 07:00 UTC:** Unverändert: In jedem Regelbetrieb-Lauf seit 26.11.2026 (alle 4 Stunden) bricht `node tools/live-check.mjs https://nexifyai.de` in `tools/live-check.mjs:55` mit dem Playwright-Timeout an der dritten `.hc-gallery-card` ab und liefert keine Prüfzahlen; auch nach der neuen Auslieferung auf `www.nexifyai.de` in der Nacht zum 01.12.2026 (OA-182). Gegen die Vercel-Adresse von `main` in jedem Lauf 329 Prüfungen, 0 Befunde. Das Werkzeug wurde nicht geändert. Zustand bleibt OFFEN.
+- **Stand 02.12.2026, ca. 07:00 UTC:** Unverändert: In jedem Regelbetrieb-Lauf seit 01.12.2026, ca. 07:00 UTC, bricht `node tools/live-check.mjs https://nexifyai.de` in `tools/live-check.mjs:55` ab und liefert keine Prüfzahlen, auch nach der zweiten neuen Auslieferung auf `www.nexifyai.de` am 01.12.2026 (OA-182). Gegen die Vercel-Adresse von `main` in jedem Lauf 329 Prüfungen, 0 Befunde. Das Werkzeug wurde nicht geändert. Zustand bleibt OFFEN.
 
 ## 17. Nachführung 01.12.2026, ca. 07:00 UTC (Stand `origin/main` `9c9c806`, PR 199)
 
@@ -2216,6 +2220,27 @@ Kein Zustand geändert. Stand-Zeilen an OA-022 (CI auf `main` am 30.11.2026 wied
 ### 17.2 Zählung nach der Nachführung (189 Einträge)
 
 | Zustand | Stand 26.11.2026, ca. 07:00 UTC | Stand 01.12.2026, ca. 07:00 UTC |
+|---|---|---|
+| OFFEN | 53 | 53 |
+| TEILWEISE | 13 | 13 |
+| BLOCKIERT | 38 | 38 |
+| ENTSCHEIDUNG NÖTIG | 66 | 66 |
+| HISTORIE-überholt | 9 | 9 |
+| ERLEDIGT | 10 | 10 |
+
+Herleitung: keine Zustandsänderung, keine neuen Einträge.
+
+## 18. Nachführung 02.12.2026, ca. 07:00 UTC (Stand `origin/main` `9c9c806`, PR 199)
+
+Regelbetrieb-Läufe vom 01.12.2026, ca. 07:00 UTC, bis 02.12.2026, ca. 07:00 UTC, jeweils alle 4 Stunden. Seit `9c9c806` kein Merge, kein neuer PR. Quelle der eigenen Angaben: `PROGRESS.md`, Abschnitt „Stand 02.12.2026, ca. 07:00 UTC“.
+
+### 18.1 Geänderte Zustände
+
+Kein Zustand geändert. Stand-Zeilen an OA-022 (CI-Lauf für den 01.12.2026 erst um 23:58 UTC gestartet und rot; Log-Vergleich `repository` zwischen PR 206 und `main` ohne zusätzliche Fehlschläge; Prüfung `review` an PR 206 rot), OA-182 (zweite neue Auslieferung auf `www.nexifyai.de`, Prüfzahlen unverändert), OA-186 (`brain.nexifyai.cloud` seit 02.12.2026, 02:58 UTC, 404, `/docs` 403) und OA-189 (Live-Check bricht gegen die Domain weiter ab).
+
+### 18.2 Zählung nach der Nachführung (189 Einträge)
+
+| Zustand | Stand 01.12.2026, ca. 07:00 UTC | Stand 02.12.2026, ca. 07:00 UTC |
 |---|---|---|
 | OFFEN | 53 | 53 |
 | TEILWEISE | 13 | 13 |
